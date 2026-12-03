@@ -1,0 +1,26 @@
+name: Validate Supabase foundation
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check migration guardrails
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s supabase/migrations/001_public_information.sql
+          grep -q "enable row level security" supabase/migrations/001_public_information.sql
+          grep -q "Public can read reviewed updates" supabase/migrations/001_public_information.sql
+          ! grep -R -nE 'SUPABASE_SERVICE_ROLE_KEY|postgresql://[^ ]+:[^ ]+@' --exclude='README.md' .
+      - name: Check required documentation
+        run: |
+          test -s README.md
+          test -s docs/data-governance.md
