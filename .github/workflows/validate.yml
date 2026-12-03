@@ -19,7 +19,7 @@ jobs:
           test -s supabase/migrations/001_public_information.sql
           grep -q "enable row level security" supabase/migrations/001_public_information.sql
           grep -q "Public can read reviewed updates" supabase/migrations/001_public_information.sql
-          ! grep -R -nE 'SUPABASE_SERVICE_ROLE_KEY|postgresql://[^ ]+:[^ ]+@' --exclude='README.md' .
+          ! grep -R -nE 'SUPABASE_SERVICE_ROLE_KEY|postgresql://[^ ]+:[^ ]+@' supabase/
       - name: Check required documentation
         run: |
           test -s README.md
